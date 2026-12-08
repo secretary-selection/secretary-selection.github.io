@@ -354,10 +354,10 @@ function restoreDraft(){
   if(!Array.isArray(values))return;
   values.forEach(saved=>{
    const controls=Array.from(form.querySelectorAll('[name]')).filter(el=>el.name===saved.name);
-   controls.forEach(el=>{
-    if(el.type==='radio'||el.type==='checkbox')el.checked=(el.value===saved.value)&&saved.checked;
-    else if(saved.type!=='radio'&&saved.type!=='checkbox')el.value=saved.value;
-   });
+   if(saved.type==='radio'||saved.type==='checkbox'){
+    const matching=controls.find(el=>el.type===saved.type&&el.value===saved.value);
+    if(matching)matching.checked=!!saved.checked;
+   }else if(controls[0])controls[0].value=saved.value;
   });
  }catch{}
 }
@@ -374,16 +374,19 @@ function formatUzPhone(raw){
  return '+998 '+digits.slice(0,2)+(digits.length>2?' '+digits.slice(2,5):'')+(digits.length>5?' '+digits.slice(5,9):'');
 }
 phoneInput.value=phoneInput.value?formatUzPhone(phoneInput.value):'';
+function validateUzPhone(){
+ const digits=phoneInput.value.replace(/\D/g,'').replace(/^998/,'');
+ phoneInput.setCustomValidity(digits.length===9?'':'Введите номер полностью: +998 и 9 цифр');
+}
+validateUzPhone();
 phoneInput.addEventListener('focus',()=>{if(!phoneInput.value)phoneInput.value='+998';});
 phoneInput.addEventListener('input',()=>{
  phoneInput.value=formatUzPhone(phoneInput.value);
- const digits=phoneInput.value.replace(/\\D/g,'').replace(/^998/,'');
- phoneInput.setCustomValidity(digits.length===9?'':'Введите 9 цифр после +998');
+ validateUzPhone();
  saveDraft();
 });
 phoneInput.addEventListener('blur',()=>{
- const digits=phoneInput.value.replace(/\\D/g,'').replace(/^998/,'');
- phoneInput.setCustomValidity(digits.length===9?'':'Введите номер полностью: +998 и 9 цифр');
+ validateUzPhone();
 });
 
 function updateProgress(){
