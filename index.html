@@ -16,8 +16,8 @@ main{max-width:850px;margin:-34px auto 60px;padding:0 16px}.panel{background:#ff
 h2{font-size:22px;margin:0 0 6px}.hint{color:var(--muted);font-size:14px;margin:0 0 24px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{margin-bottom:18px}.wide{grid-column:1/-1}label,.qtitle{display:block;font-weight:650;margin-bottom:7px}label small{color:var(--muted);font-weight:400}
 input,select,textarea{width:100%;border:1px solid #d7dce5;border-radius:10px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink);outline:none}
-.birth-date{display:grid;grid-template-columns:1fr 2fr 1.25fr;border:1px solid #d7dce5;border-radius:10px;overflow:hidden;background:#fff}
-.birth-date select{min-width:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.birth-date{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr) minmax(0,1fr);width:100%;min-width:0;border:1px solid #d7dce5;border-radius:10px;overflow:hidden;background:#fff}
+.birth-date select{display:block;width:100%;max-width:100%;min-width:0;padding:12px 5px;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--ink);font-size:14px}
 .birth-date select+select{border-left:1px solid #d7dce5}
 .birth-date:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51a}
 .birth-date select:focus{border-color:transparent;box-shadow:none}
@@ -88,9 +88,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{
 input:focus,select:focus,textarea:focus{
  border-color:#8b80e8;background:#fff;box-shadow:0 0 0 4px rgba(102,88,211,.12);
 }
-.birth-date{border-color:#dfe3ee;border-radius:12px;background:#fcfcff}
+.birth-date{grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr) minmax(0,1fr);border-color:#dfe3ee;border-radius:12px;background:#fcfcff}
+.birth-date select{width:100%;max-width:100%;min-width:0;padding:13px 5px;background:transparent;color:var(--ink);font-size:14px}
 .birth-date:focus-within{border-color:#8b80e8;box-shadow:0 0 0 4px rgba(102,88,211,.12)}
-.birth-date select{background:transparent}
 .question{padding:22px 0;border-top:1px solid #edf0f6}
 .qtitle{font-size:17px;line-height:1.55}
 .qmeta{display:inline-block;color:#6458c6;background:#f1efff;border-radius:20px;padding:3px 9px;margin-left:8px;font-size:11px}
