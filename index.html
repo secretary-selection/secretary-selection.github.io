@@ -286,7 +286,8 @@ questions.forEach((q,i)=>{
 // Разбиваем анкету на отдельные страницы: данные кандидата и по одному тестовому вопросу.
 const questionsRoot=document.getElementById('questions');
 const originalNodes=Array.from(questionsRoot.children);
-const profileNodes=originalNodes.slice(0,4);
+const profileNodes=originalNodes.slice(0,3);
+const profileInfoBox=originalNodes.find((node,i)=>i===3&&node.classList?.contains('scorebox'));
 const finalScoreBox=originalNodes.find((node,i)=>i>4&&node.classList?.contains('scorebox'));
 const consentField=originalNodes.find(node=>node.classList?.contains('field')&&node.querySelector('input[name="Согласие на обработку данных"]'));
 const submitActions=originalNodes.find(node=>node.classList?.contains('actions'));
@@ -301,6 +302,7 @@ Array.from(quiz.children).forEach((questionNode,index)=>{
  page.className='wizard-page';
  page.append(questionNode);
  if(index===questions.length-1){
+  if(profileInfoBox)page.append(profileInfoBox);
   if(finalScoreBox)page.append(finalScoreBox);
   if(consentField)page.append(consentField);
   if(errorBox)page.append(errorBox);
