@@ -399,6 +399,9 @@ function restoreDraft(){
 restoreDraft();
 form.addEventListener('input',saveDraft);
 form.addEventListener('change',saveDraft);
+// Сохраняем черновик также при сворачивании вкладки и закрытии страницы.
+window.addEventListener('pagehide',saveDraft);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveDraft();});
 // Узбекский номер: фиксированный код +998 и ровно 9 цифр абонентского номера.
 const phoneInput=document.getElementById('phone');
 function formatUzPhone(raw){
@@ -430,6 +433,8 @@ function updateProgress(){
  bar.style.width=((currentPage+1)/pageList.length*100)+'%';
 }
 form.addEventListener('change',updateProgress);
+// После восстановления черновика сразу пересчитываем набранные баллы.
+updateProgress();
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  const btn=document.getElementById('submitBtn'),err=document.getElementById('error');
