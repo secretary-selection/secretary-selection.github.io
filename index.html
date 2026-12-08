@@ -27,6 +27,10 @@ textarea{min-height:92px;resize:vertical}.question{padding:18px 0;border-top:1px
 .options{display:grid;gap:9px;margin-top:10px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400}.option:hover{border-color:#aebdf5;background:#fafbff}.option input{width:auto;margin-top:4px;accent-color:var(--blue)}
 .qmeta{color:var(--muted);font-size:12px;font-weight:600;margin-left:7px}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}.btn{border:0;border-radius:11px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:#fff}.primary:hover{background:#2448b8}.secondary{background:#eef1f6;color:#344054}.btn:disabled{opacity:.55;cursor:not-allowed}
+.wizard-page{min-height:300px}
+.wizard-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.wizard-nav .btn{min-width:130px}
+@media(max-width:620px){.wizard-nav{flex-direction:column-reverse}.wizard-nav .btn{width:100%}}
 .scorebox{background:#f6f8ff;border:1px solid #dfe6ff;border-radius:13px;padding:14px;margin-top:20px}.scorebox strong{color:#2448b8}.note{font-size:13px;color:var(--muted)}
 .success{text-align:center;padding:28px 10px}.success .check{font-size:44px;color:var(--green)}.success h2{font-size:26px}
 .hidden{display:none!important}.error{color:#b42318;background:#fff2f0;padding:12px;border-radius:10px;margin-top:14px}
@@ -123,6 +127,79 @@ questions.forEach((q,i)=>{
   label.append(input,span);opts.append(label);
  });div.append(opts);quiz.append(div);
 });
+// Разбиваем анкету на отдельные страницы: данные кандидата и по одному тестовому вопросу.
+const questionsRoot=document.getElementById('questions');
+const originalNodes=Array.from(questionsRoot.children);
+const profileNodes=originalNodes.slice(0,4);
+const finalScoreBox=originalNodes.find((node,i)=>i>4&&node.classList?.contains('scorebox'));
+const consentField=originalNodes.find(node=>node.classList?.contains('field')&&node.querySelector('input[name="Согласие на обработку данных"]'));
+const submitActions=originalNodes.find(node=>node.classList?.contains('actions'));
+const errorBox=document.getElementById('error');
+const pageList=[];
+const profilePage=document.createElement('div');
+profilePage.className='wizard-page';
+profileNodes.forEach(node=>profilePage.append(node));
+pageList.push(profilePage);
+Array.from(quiz.children).forEach((questionNode,index)=>{
+ const page=document.createElement('div');
+ page.className='wizard-page';
+ page.append(questionNode);
+ if(index===questions.length-1){
+  if(finalScoreBox)page.append(finalScoreBox);
+  if(consentField)page.append(consentField);
+  if(errorBox)page.append(errorBox);
+  if(submitActions){
+   const submitButton=document.getElementById('submitBtn');
+   const nav=document.createElement('div');nav.className='wizard-nav';
+   const back=document.createElement('button');back.type='button';back.className='btn secondary';back.textContent='Назад';
+   back.addEventListener('click',()=>showPage(pageList.length-2));
+   nav.append(back,submitButton);
+   page.append(nav);
+  }
+ }
+ pageList.push(page);
+});
+quiz.remove();
+questionsRoot.replaceChildren(...pageList);
+const pageIndicator=document.querySelector('.topline .pill');
+let currentPage=0;
+function showPage(index){
+ currentPage=Math.max(0,Math.min(index,pageList.length-1));
+ pageList.forEach((page,i)=>{
+  page.classList.toggle('hidden',i!==currentPage);
+  page.querySelectorAll('input,select,textarea,button').forEach(control=>{
+   if(control.id!=='submitBtn'&&control.type!=='hidden')control.disabled=i!==currentPage;
+  });
+ });
+ const nav=document.createElement('div');nav.className='wizard-nav';
+ if(currentPage>0){
+  const back=document.createElement('button');back.type='button';back.className='btn secondary';back.textContent='Назад';
+  back.addEventListener('click',()=>showPage(currentPage-1));nav.append(back);
+ }
+ if(currentPage<pageList.length-1){
+  const next=document.createElement('button');next.type='button';next.className='btn primary';next.textContent='Далее';
+  next.addEventListener('click',()=>{
+   const active=pageList[currentPage];
+   const controls=Array.from(active.querySelectorAll('input,select,textarea')).filter(control=>!control.disabled);
+   const invalid=controls.find(control=>!control.checkValidity());
+   if(invalid){invalid.reportValidity();return;}
+   showPage(currentPage+1);
+  });
+  nav.append(next);
+ }
+ if(currentPage===0){
+  let existing=pageList[0].querySelector('.wizard-nav');
+  if(!existing)pageList[0].append(nav);else existing.replaceWith(nav);
+ }else if(currentPage<pageList.length-1){
+  const existing=pageList[currentPage].querySelector('.wizard-nav');
+  if(existing)existing.remove();
+  pageList[currentPage].append(nav);
+ }
+ if(pageIndicator)pageIndicator.textContent=`Страница ${currentPage+1} из ${pageList.length}`;
+ bar.style.width=((currentPage+1)/pageList.length*100)+'%';
+ window.scrollTo({top:document.getElementById('formPanel').offsetTop-20,behavior:'smooth'});
+}
+showPage(0);
 const birthDay=document.getElementById('birthDay');
 const birthMonth=document.getElementById('birthMonth');
 const birthYear=document.getElementById('birthYear');
@@ -143,14 +220,14 @@ const bar=document.getElementById('bar');
 function updateProgress(){
  const total=19,answered=questions.filter((_,i)=>form.querySelector(`input[name="q${i+2}"]:checked`)).length;
  document.getElementById('liveScore').textContent=questions.reduce((s,q,i)=>s+(form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?5:0),0);
- bar.style.width=((answered+1)/20*100)+'%';
+ bar.style.width=((currentPage+1)/pageList.length*100)+'%';
 }
 form.addEventListener('change',updateProgress);
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  const btn=document.getElementById('submitBtn'),err=document.getElementById('error');
  err.classList.add('hidden');
- if(!form.reportValidity())return;
+ if(!pageList[currentPage].querySelector('input:invalid,select:invalid,textarea:invalid')?.reportValidity?.() && !form.reportValidity())return;
  const score=questions.reduce((s,q,i)=>s+(form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?5:0),0);
  const profileFields=['firstName','lastName','birthYear','phone','education','experience','about'];
  const profileComplete=profileFields.every(id=>document.getElementById(id).value.trim());
