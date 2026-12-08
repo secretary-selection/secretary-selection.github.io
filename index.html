@@ -296,13 +296,13 @@ const pageList=[];
 const profilePage=document.createElement('div');
 profilePage.className='wizard-page';
 profileNodes.forEach(node=>profilePage.append(node));
+if(profileInfoBox)profilePage.append(profileInfoBox);
 pageList.push(profilePage);
 Array.from(quiz.children).forEach((questionNode,index)=>{
  const page=document.createElement('div');
  page.className='wizard-page';
  page.append(questionNode);
  if(index===questions.length-1){
-  if(profileInfoBox)page.append(profileInfoBox);
   if(finalScoreBox)page.append(finalScoreBox);
   if(consentField)page.append(consentField);
   if(errorBox)page.append(errorBox);
