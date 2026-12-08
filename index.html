@@ -157,6 +157,7 @@ footer{color:#9299aa;letter-spacing:.04em}
     <input type="hidden" name="Итоговый балл" id="finalScore">
     <input type="hidden" name="Максимальный балл" value="100">
     <input type="hidden" name="Ответы по баллам" id="scoreDetails">
+    <input type="hidden" name="Полные ответы кандидата" id="fullAnswers">
     <div id="questions">
       <h2>1. Информация о себе</h2>
       <p class="hint">Заполните контактные данные и расскажите о своём опыте.</p>
@@ -406,9 +407,21 @@ form.addEventListener('submit',async e=>{
  const totalScore=score+(profileComplete?5:0);
  document.getElementById('finalScore').value=`${totalScore} из 100`;
  document.getElementById('scoreDetails').value=questions.map((q,i)=>`Вопрос ${i+2}: ${form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?'5/5':'0/5'}`).join('; ')+`; Информация о себе: ${profileComplete?'5/5':'0/5'}`;
+ // Полный текст ответов отдельным полем, чтобы в письме Formspree были видны вопросы и выбранные варианты.
+ document.getElementById('fullAnswers').value=questions.map((q,i)=>{
+  const selected=form.querySelector(`input[name="q${i+2}"]:checked`);
+  const answer=selected?selected.closest('label')?.innerText?.trim()||selected.value:'Ответ не выбран';
+  return `Вопрос ${i+2}: ${q.t}\nОтвет: ${answer}`;
+ }).join('\n\n');
+ // На предыдущих шагах поля временно отключались. FormData пропускает disabled-поля,
+ // поэтому включаем их на момент создания снимка отправки и затем возвращаем состояние.
+ const previouslyDisabled=Array.from(form.querySelectorAll('input,select,textarea,button')).filter(control=>control.disabled);
+ previouslyDisabled.forEach(control=>control.disabled=false);
+ const submissionData=new FormData(form);
+ previouslyDisabled.forEach(control=>control.disabled=true);
  btn.disabled=true;btn.textContent='Отправка…';
  try{
-  const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+  const response=await fetch(form.action,{method:'POST',body:submissionData,headers:{'Accept':'application/json'}});
   if(response.ok){localStorage.removeItem(draftKey);document.getElementById('formPanel').classList.add('hidden');document.getElementById('successPanel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
   else{let message='Не удалось отправить анкету. Попробуйте ещё раз.';try{const data=await response.json();if(data.errors)message=data.errors.map(x=>x.message).join(' ');}catch{}err.textContent=message;err.classList.remove('hidden');btn.disabled=false;btn.textContent='Отправить анкету';}
  }catch{err.textContent='Ошибка соединения. Проверьте интернет и попробуйте ещё раз.';err.classList.remove('hidden');btn.disabled=false;btn.textContent='Отправить анкету';}
