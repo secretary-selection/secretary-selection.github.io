@@ -267,6 +267,7 @@ quiz.remove();
 questionsRoot.replaceChildren(...pageList);
 const pageIndicator=document.querySelector('.topline .pill');
 let currentPage=0;
+const bar=document.getElementById('bar');
 function showPage(index){
  currentPage=Math.max(0,Math.min(index,pageList.length-1));
  pageList.forEach((page,i)=>{
@@ -320,7 +321,6 @@ birthMonth.addEventListener('change',updateBirthDays);
 birthYear.addEventListener('change',updateBirthDays);
 updateBirthDays();
 const form=document.getElementById('candidateForm');
-const bar=document.getElementById('bar');
 function updateProgress(){
  const total=19,answered=questions.filter((_,i)=>form.querySelector(`input[name="q${i+2}"]:checked`)).length;
  document.getElementById('liveScore').textContent=questions.reduce((s,q,i)=>s+(form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?5:0),0);
