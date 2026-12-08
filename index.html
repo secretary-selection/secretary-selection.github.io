@@ -453,14 +453,31 @@ form.addEventListener('submit',async e=>{
   return {name:`Ответ на вопрос ${i+2}: ${q.t}`,value:answer};
  });
  document.getElementById('fullAnswers').value=answerRows.map(row=>row.name+'\n'+row.value).join('\n\n');
+ // Объединяем все личные данные в один раздел письма, чтобы они не приходили отдельными разрозненными полями.
+ const profileRows=[
+  ['Имя',document.getElementById('firstName').value.trim()],
+  ['Фамилия',document.getElementById('lastName').value.trim()],
+  ['Дата рождения',[document.getElementById('birthDay').value,document.getElementById('birthMonth').selectedOptions[0]?.text,document.getElementById('birthYear').value].filter(Boolean).join(' ')],
+  ['Телефон',document.getElementById('phone').value.trim()],
+  ['Электронная почта',document.getElementById('email').value.trim()],
+  ['Образование',document.getElementById('education').value],
+  ['Стаж работы',document.getElementById('experience').value],
+  ['Языки',Array.from(form.querySelectorAll('input[name="Языки"]:checked')).map(input=>input.value).join(', ')||'Не указаны'],
+  ['О себе',document.getElementById('about').value.trim()]
+ ];
+ const profileSummary=profileRows.map(([label,value])=>label+': '+(value||'Не указано')).join('\\n');
  // FormData не включает disabled-поля, поэтому временно включаем все шаги анкеты.
  const previouslyDisabled=Array.from(form.querySelectorAll('input,select,textarea,button')).filter(control=>control.disabled);
  previouslyDisabled.forEach(control=>control.disabled=false);
  const radioInputs=Array.from(form.querySelectorAll('input[type="radio"]'));
+ const profileInputs=Array.from(form.querySelectorAll('#questions .grid input, #questions .grid select, #questions .grid textarea'));
  radioInputs.forEach(control=>control.disabled=true);
+ profileInputs.forEach(control=>control.disabled=true);
  const submissionData=new FormData(form);
+ profileInputs.forEach(control=>control.disabled=false);
  radioInputs.forEach(control=>control.disabled=false);
  previouslyDisabled.forEach(control=>control.disabled=true);
+ submissionData.append('Информация о себе',profileSummary);
  answerRows.forEach(row=>submissionData.append(row.name,row.value));
  btn.disabled=true;btn.textContent='Отправка…';
  try{
