@@ -49,7 +49,13 @@ footer{text-align:center;color:#8a93a5;font-size:12px;padding:0 20px 30px}
       <div class="grid">
         <div class="field"><label for="firstName">Имя *</label><input id="firstName" name="Имя" autocomplete="given-name" required></div>
         <div class="field"><label for="lastName">Фамилия *</label><input id="lastName" name="Фамилия" autocomplete="family-name" required></div>
-        <div class="field"><label for="birthYear">Год рождения *</label><input id="birthYear" name="Год рождения" type="number" min="1940" max="2010" required></div>
+        <div class="field wide"><label>Дата рождения *</label><div class="grid" style="gap:10px">
+          <div><select id="birthDay" name="День рождения" required><option value="">День</option></select></div>
+          <div><select id="birthMonth" name="Месяц рождения" required><option value="">Месяц</option>
+            <option value="01">Январь</option><option value="02">Февраль</option><option value="03">Март</option><option value="04">Апрель</option><option value="05">Май</option><option value="06">Июнь</option><option value="07">Июль</option><option value="08">Август</option><option value="09">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option>
+          </select></div>
+          <div><select id="birthYear" name="Год рождения" required><option value="">Год</option></select></div>
+        </div><div class="note">Выберите день, месяц и год рождения.</div></div>
         <div class="field"><label for="phone">Телефон *</label><input id="phone" name="Телефон" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></div>
         <div class="field"><label for="email">Электронная почта</label><input id="email" name="Email" type="email" autocomplete="email"></div>
         <div class="field"><label for="education">Образование *</label><select id="education" name="Образование" required><option value="">Выберите</option><option>Среднее</option><option>Среднее специальное</option><option>Неоконченное высшее</option><option>Высшее</option></select></div>
@@ -111,6 +117,21 @@ questions.forEach((q,i)=>{
   label.append(input,span);opts.append(label);
  });div.append(opts);quiz.append(div);
 });
+const birthDay=document.getElementById('birthDay');
+const birthMonth=document.getElementById('birthMonth');
+const birthYear=document.getElementById('birthYear');
+for(let year=2010;year>=1940;year--){const option=document.createElement('option');option.value=String(year);option.textContent=String(year);birthYear.append(option);}
+function updateBirthDays(){
+ const month=Number(birthMonth.value),year=Number(birthYear.value);
+ const maxDays=month?(month===2?(year?(year%4===0&&(year%100!==0||year%400===0)?29:28):29):([4,6,9,11].includes(month)?30:31)):31;
+ const selected=Number(birthDay.value);
+ birthDay.innerHTML='<option value="">День</option>';
+ for(let day=1;day<=maxDays;day++){const option=document.createElement('option');option.value=String(day).padStart(2,'0');option.textContent=String(day);birthDay.append(option);}
+ if(selected&&selected<=maxDays)birthDay.value=String(selected).padStart(2,'0');
+}
+birthMonth.addEventListener('change',updateBirthDays);
+birthYear.addEventListener('change',updateBirthDays);
+updateBirthDays();
 const form=document.getElementById('candidateForm');
 const bar=document.getElementById('bar');
 function updateProgress(){
