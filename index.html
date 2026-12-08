@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Анкета кандидата на должность секретаря">
+<title>Career Select — Анкета кандидата</title>
+<style>
+:root{--navy:#14213d;--blue:#3157d5;--ink:#172033;--muted:#667085;--line:#e5e9f0;--bg:#f4f6fb;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#14213d,#253d70);color:#fff;padding:34px 20px 64px}
+.head{max-width:850px;margin:auto}.brand{font-size:13px;letter-spacing:.16em;font-weight:800;color:#c9d7ff}.eyebrow{margin:28px 0 8px;color:#c9d7ff;font-size:12px;letter-spacing:.12em;font-weight:700}h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:0 0 12px}.intro{max-width:650px;color:#e0e8ff;margin:0}
+main{max-width:850px;margin:-34px auto 60px;padding:0 16px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 16px 45px #1c2a4b12}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.pill{font-size:12px;font-weight:700;color:#2448b8;background:#eef2ff;padding:6px 11px;border-radius:99px}
+.progress{height:7px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:14px 0 28px}.bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+h2{font-size:22px;margin:0 0 6px}.hint{color:var(--muted);font-size:14px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{margin-bottom:18px}.wide{grid-column:1/-1}label,.qtitle{display:block;font-weight:650;margin-bottom:7px}label small{color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;border:1px solid #d7dce5;border-radius:10px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51a}
+textarea{min-height:92px;resize:vertical}.question{padding:18px 0;border-top:1px solid var(--line)}.question:first-of-type{border-top:0}
+.options{display:grid;gap:9px;margin-top:10px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400}.option:hover{border-color:#aebdf5;background:#fafbff}.option input{width:auto;margin-top:4px;accent-color:var(--blue)}
+.qmeta{color:var(--muted);font-size:12px;font-weight:600;margin-left:7px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}.btn{border:0;border-radius:11px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:#fff}.primary:hover{background:#2448b8}.secondary{background:#eef1f6;color:#344054}.btn:disabled{opacity:.55;cursor:not-allowed}
+.scorebox{background:#f6f8ff;border:1px solid #dfe6ff;border-radius:13px;padding:14px;margin-top:20px}.scorebox strong{color:#2448b8}.note{font-size:13px;color:var(--muted)}
+.success{text-align:center;padding:28px 10px}.success .check{font-size:44px;color:var(--green)}.success h2{font-size:26px}
+.hidden{display:none!important}.error{color:#b42318;background:#fff2f0;padding:12px;border-radius:10px;margin-top:14px}
+footer{text-align:center;color:#8a93a5;font-size:12px;padding:0 20px 30px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.actions{align-items:stretch;flex-direction:column-reverse}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="head">
+  <div class="brand">CAREER SELECT</div>
+  <div class="eyebrow">ОТБОР КАНДИДАТОВ</div>
+  <h1>Анкета кандидата на должность секретаря</h1>
+  <p class="intro">Ответьте на вопросы, чтобы мы могли оценить ваш опыт, навыки делового общения и готовность к работе.</p>
+</div></header>
+<main><section class="panel" id="formPanel">
+  <div class="topline"><strong>Анкета кандидата</strong><span class="pill">20 вопросов · 100 баллов</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <form id="candidateForm" action="https://formspree.io/f/xzegzvne" method="POST">
+    <input type="hidden" name="_subject" value="Новая анкета кандидата — секретарь">
+    <input type="hidden" name="Итоговый балл" id="finalScore">
+    <input type="hidden" name="Максимальный балл" value="100">
+    <input type="hidden" name="Ответы по баллам" id="scoreDetails">
+    <div id="questions">
+      <h2>1. Информация о себе</h2>
+      <p class="hint">Заполните контактные данные и расскажите о своём опыте.</p>
+      <div class="grid">
+        <div class="field"><label for="firstName">Имя *</label><input id="firstName" name="Имя" autocomplete="given-name" required></div>
+        <div class="field"><label for="lastName">Фамилия *</label><input id="lastName" name="Фамилия" autocomplete="family-name" required></div>
+        <div class="field"><label for="birthYear">Год рождения *</label><input id="birthYear" name="Год рождения" type="number" min="1940" max="2010" required></div>
+        <div class="field"><label for="phone">Телефон *</label><input id="phone" name="Телефон" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></div>
+        <div class="field"><label for="email">Электронная почта</label><input id="email" name="Email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="education">Образование *</label><select id="education" name="Образование" required><option value="">Выберите</option><option>Среднее</option><option>Среднее специальное</option><option>Неоконченное высшее</option><option>Высшее</option></select></div>
+        <div class="field"><label for="experience">Стаж работы секретарём / офис-менеджером *</label><select id="experience" name="Стаж работы" required><option value="">Выберите</option><option>Нет опыта</option><option>До 1 года</option><option>1–3 года</option><option>3–5 лет</option><option>Более 5 лет</option></select></div>
+        <div class="field"><label for="languages">Какими языками владеете?</label><input id="languages" name="Языки" placeholder="Например: русский, узбекский, английский"></div>
+        <div class="field wide"><label for="about">Кратко расскажите о себе *</label><textarea id="about" name="О себе" required placeholder="Ваш опыт, сильные стороны, профессиональные интересы…"></textarea></div>
+      </div>
+      <div class="scorebox"><strong>Вопрос 1 — без баллов</strong><div class="note">Личные данные используются для связи по поводу вакансии.</div></div>
+      <div id="quiz"></div>
+      <div class="scorebox"><strong>Оценка теста: <span id="liveScore">0</span> / 95 баллов</strong><div class="note">Пять баллов из общего результата предусмотрены за полноту заполнения информации о себе. Итоговая шкала — 100 баллов.</div></div>
+      <div class="field" style="margin-top:18px"><label class="option"><input type="checkbox" name="Согласие на обработку данных" value="Да" required><span>Я подтверждаю достоверность указанных данных и согласна на их обработку для рассмотрения моей кандидатуры. *</span></label></div>
+      <div class="actions"><span class="note">Поля со звёздочкой обязательны</span><button class="btn primary" id="submitBtn" type="submit">Отправить анкету</button></div>
+      <div id="error" class="error hidden" role="alert"></div>
+    </div>
+  </form>
+</section>
+<section class="panel success hidden" id="successPanel"><div class="check">✓</div><h2>Анкета отправлена!</h2><p>Спасибо за интерес к вакансии. Ваши ответы успешно отправлены.</p></section>
+</main>
+<footer>CAREER SELECT · Анкета кандидата</footer>
+<script>
+const questions = [
+ {t:"Какой вариант лучше всего описывает обязанности секретаря?",o:["Только отвечать на телефонные звонки","Организовывать документы, встречи, коммуникацию и текущие офисные задачи","Заниматься исключительно продажами","Принимать все решения вместо руководителя"],a:1},
+ {t:"Как вы поступите, если руководитель назначил две встречи на одно и то же время?",o:["Самостоятельно отменю одну встречу","Уточню приоритет у руководителя и предложу альтернативное время","Ничего не буду делать","Сообщу участникам, что встреч не будет"],a:1},
+ {t:"Что важно проверить перед отправкой делового письма?",o:["Только цвет шрифта","Адресата, тему, вложения, грамотность и тон сообщения","Только длину письма","Ничего, если письмо короткое"],a:1},
+ {t:"Как следует обращаться с конфиденциальными документами?",o:["Пересылать коллегам по просьбе","Хранить и передавать только уполномоченным лицам","Оставлять на общем столе","Обсуждать содержание с друзьями"],a:1},
+ {t:"Вам одновременно звонят, приходит посетитель и поступает срочное поручение. Что сделаете?",o:["Растеряюсь и отложу всё","Спокойно оценю срочность, вежливо обозначу ожидание и расставлю приоритеты","Игнорирую посетителя","Выполню только самое простое"],a:1},
+ {t:"Какой инструмент удобнее использовать для ведения списка задач и сроков?",o:["Случайные заметки без дат","Календарь или таск-менеджер с напоминаниями","Личная переписка","Не вести список"],a:1},
+ {t:"Как правильно оформить деловую встречу в календаре?",o:["Указать только имя","Добавить тему, дату, время, участников, место/ссылку и материалы","Записать после встречи","Положиться на память"],a:1},
+ {t:"Что вы сделаете, если обнаружили ошибку в уже отправленном документе?",o:["Скрою ошибку","Оперативно сообщу адресату и отправлю исправленную версию с пояснением","Буду ждать, пока заметят","Удалю письмо из своей папки"],a:1},
+ {t:"Как следует встретить посетителя без предварительной записи?",o:["Сразу отказать","Вежливо уточнить цель визита и связаться с ответственным сотрудником","Оставить без внимания","Обещать встречу без согласования"],a:1},
+ {t:"Какой ответ наиболее уместен на недовольство клиента?",o:["«Это не моя проблема»","«Понимаю ваше беспокойство. Давайте уточню детали и помогу разобраться»","«Успокойтесь»","Не отвечать"],a:1},
+ {t:"Для чего обычно используют таблицы Excel или Google Sheets в работе секретаря?",o:["Для монтажа видео","Для списков, учёта, сортировки и простых расчётов","Только для рисования","Для телефонных звонков"],a:1},
+ {t:"Как вы определите приоритет задач?",o:["По тому, какая задача нравится больше","По срочности, важности, срокам и влиянию на работу","По алфавиту","Все задачи всегда одинаково важны"],a:1},
+ {t:"Что нужно сделать перед отправкой приглашения на встречу?",o:["Не проверять расписание","Проверить доступность участников, время и корректность данных","Назначить любое время","Отправить приглашение без темы"],a:1},
+ {t:"Как поступить, если вы не знаете ответа на вопрос клиента?",o:["Придумать ответ","Честно сказать, что уточните информацию, и вернуться с точным ответом","Перевести звонок случайному коллеге","Завершить разговор"],a:1},
+ {t:"Какой подход лучше при работе с большим объёмом документов?",o:["Складывать всё в одну папку","Использовать понятную систему папок, названий и версий","Хранить только на рабочем столе","Удалять старые файлы без проверки"],a:1},
+ {t:"Руководитель просит выполнить задачу, но срок неясен. Ваши действия?",o:["Самостоятельно выбрать любой срок","Уточнить ожидаемый результат, приоритет и дедлайн","Отложить задачу","Сделать вид, что не услышали"],a:1},
+ {t:"Как вы поступите, если коллега просит передать ему закрытую кадровую информацию?",o:["Передам, чтобы помочь","Проверю, есть ли у него полномочия и разрешение на доступ","Отправлю в общий чат","Расскажу устно"],a:1},
+ {t:"Что поможет избежать пропуска важных поручений?",o:["Полагаться на память","Фиксировать поручения, сроки и отмечать выполнение","Записывать только сложные задачи","Ждать повторного напоминания"],a:1},
+ {t:"Как следует действовать, если вы допустили ошибку в расписании руководителя?",o:["Не говорить об этом","Сразу сообщить, оценить последствия и предложить варианты исправления","Обвинить другого сотрудника","Удалить запись"],a:1}
+];
+const quiz=document.getElementById('quiz');
+questions.forEach((q,i)=>{
+ const div=document.createElement('div');div.className='question';
+ const title=document.createElement('div');title.className='qtitle';title.textContent=`${i+2}. ${q.t}`;
+ const meta=document.createElement('span');meta.className='qmeta';meta.textContent='5 баллов';title.append(meta);div.append(title);
+ const opts=document.createElement('div');opts.className='options';
+ q.o.forEach((option,j)=>{
+  const label=document.createElement('label');label.className='option';
+  const input=document.createElement('input');input.type='radio';input.name=`q${i+2}`;input.value=String(j);input.required=true;
+  const span=document.createElement('span');span.textContent=option;
+  label.append(input,span);opts.append(label);
+ });div.append(opts);quiz.append(div);
+});
+const form=document.getElementById('candidateForm');
+const bar=document.getElementById('bar');
+function updateProgress(){
+ const total=19,answered=questions.filter((_,i)=>form.querySelector(`input[name="q${i+2}"]:checked`)).length;
+ document.getElementById('liveScore').textContent=questions.reduce((s,q,i)=>s+(form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?5:0),0);
+ bar.style.width=((answered+1)/20*100)+'%';
+}
+form.addEventListener('change',updateProgress);
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=document.getElementById('submitBtn'),err=document.getElementById('error');
+ err.classList.add('hidden');
+ if(!form.reportValidity())return;
+ const score=questions.reduce((s,q,i)=>s+(form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?5:0),0);
+ const profileFields=['firstName','lastName','birthYear','phone','education','experience','about'];
+ const profileComplete=profileFields.every(id=>document.getElementById(id).value.trim());
+ const totalScore=score+(profileComplete?5:0);
+ document.getElementById('finalScore').value=`${totalScore} из 100`;
+ document.getElementById('scoreDetails').value=questions.map((q,i)=>`Вопрос ${i+2}: ${form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?'5/5':'0/5'}`).join('; ')+`; Информация о себе: ${profileComplete?'5/5':'0/5'}`;
+ btn.disabled=true;btn.textContent='Отправка…';
+ try{
+  const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+  if(response.ok){document.getElementById('formPanel').classList.add('hidden');document.getElementById('successPanel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+  else{let message='Не удалось отправить анкету. Попробуйте ещё раз.';try{const data=await response.json();if(data.errors)message=data.errors.map(x=>x.message).join(' ');}catch{}err.textContent=message;err.classList.remove('hidden');btn.disabled=false;btn.textContent='Отправить анкету';}
+ }catch{err.textContent='Ошибка соединения. Проверьте интернет и попробуйте ещё раз.';err.classList.remove('hidden');btn.disabled=false;btn.textContent='Отправить анкету';}
+});
+</script>
+</body></html>
