@@ -227,7 +227,7 @@ form.addEventListener('submit',async e=>{
  e.preventDefault();
  const btn=document.getElementById('submitBtn'),err=document.getElementById('error');
  err.classList.add('hidden');
- if(!pageList[currentPage].querySelector('input:invalid,select:invalid,textarea:invalid')?.reportValidity?.() && !form.reportValidity())return;
+ if(!form.reportValidity())return;
  const score=questions.reduce((s,q,i)=>s+(form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?5:0),0);
  const profileFields=['firstName','lastName','birthYear','phone','education','experience','about'];
  const profileComplete=profileFields.every(id=>document.getElementById(id).value.trim());
