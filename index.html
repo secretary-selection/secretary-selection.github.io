@@ -144,9 +144,11 @@ footer{color:#9299aa;letter-spacing:.04em}
 /* Нежный зимний снег на фоне, не мешающий заполнению анкеты */
 #snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;opacity:.72}
 @media(prefers-reduced-motion:reduce){#snowfall{display:none}}
-\n</style>
+
+</style>
 </head>
-<body>\n<canvas id="snowfall" aria-hidden="true"></canvas>
+<body>
+<canvas id="snowfall" aria-hidden="true"></canvas>
 <header><div class="head">
   <div class="brand">CAREER SELECT</div>
   <div class="eyebrow">ОТБОР КАНДИДАТОВ</div>
@@ -154,7 +156,7 @@ footer{color:#9299aa;letter-spacing:.04em}
   <p class="intro">Ответьте на вопросы, чтобы мы могли оценить ваш опыт, навыки делового общения и готовность к работе.</p>
 </div></header>
 <main><section class="panel" id="formPanel">
-  <div class="topline"><strong>Анкета кандидата</strong><span class="pill">19 вопросов · 100 баллов</span></div>
+  <div class="topline"><strong>Анкета кандидата</strong><span class="pill">19 тестовых вопросов · 100 баллов</span></div>
   <div class="progress"><div class="bar" id="bar"></div></div>
   <form id="candidateForm" action="https://formspree.io/f/xzegzvne" method="POST">
     <input type="hidden" name="_subject" value="Новая анкета кандидата — секретарь">
@@ -200,7 +202,8 @@ footer{color:#9299aa;letter-spacing:.04em}
 <section class="panel success hidden" id="successPanel"><div class="check">✓</div><h2>Анкета отправлена!</h2><p>Спасибо за интерес к вакансии. Ваши ответы успешно отправлены.</p></section>
 </main>
 <footer>CAREER SELECT · Анкета кандидата</footer>
-<script>\n
+<script>
+
 /* Лёгкая анимация падающего снега */
 (()=>{
  const canvas=document.getElementById('snowfall');
@@ -253,7 +256,7 @@ const questions = [
  {t:"Руководитель дал устное поручение, которое противоречит ранее утверждённому письменному регламенту. Что является наиболее профессиональным следующим шагом?",o:["Не выполнять поручение и ничего не объяснять руководителю, поскольку письменный регламент уже утверждён.","Выполнить устное указание и не сообщать о расхождении, чтобы избежать дополнительного согласования действий.","Тактично указать на противоречие и запросить уточнение или подтверждение до выполнения поручения.","Самостоятельно изменить действующий регламент, чтобы он соответствовал новому устному поручению руководителя."],a:2},
  {t:"В таблице 240 заявок. Проверка одной заявки занимает в среднем 45 секунд. Сколько времени потребуется на первичную проверку всех заявок без перерывов?",o:["На проверку потребуется около полутора часов, если распределить все заявки между доступными сотрудниками.","На выполнение потребуется два часа, поскольку каждую заявку нужно проверять отдельно и последовательно.","Проверка займёт три часа: 240 заявок по 45 секунд составляют 10 800 секунд рабочего времени.","На обработку уйдёт четыре часа, если учитывать среднее время проверки каждой заявки без перерывов."],a:2},
  {t:"После отправки письма вы поняли, что приложили не тот файл. Вложение не содержит конфиденциальных данных, но может ввести получателя в заблуждение. Что делать?",o:["Сразу отправить исправляющее письмо с верным файлом и пояснить, какое вложение следует считать актуальным.","Удалить письмо из своей папки и ничего не сообщать получателю, чтобы не привлекать внимание к ошибке.","Дождаться ответа получателя и только после его вопроса отправить правильный файл с пояснениями.","Отправить правильный файл отдельным письмом без пояснения, какое из двух вложений является верным."],a:0}
-];;
+];
 // Перемешиваем варианты отдельно в каждом вопросе и сохраняем порядок для этого браузера.
 const shuffleKey='careerSelectQuestionOptions_v1';
 let savedOrder={};
@@ -438,7 +441,7 @@ form.addEventListener('submit',async e=>{
  err.classList.add('hidden');
  if(!form.reportValidity())return;
  const score=questions.reduce((s,q,i)=>s+(form.querySelector(`input[name="q${i+2}"]:checked`)?.value==q.a?5:0),0);
- const profileFields=['firstName','lastName','birthYear','phone','education','experience','about'];
+ const profileFields=['firstName','lastName','birthDay','birthMonth','birthYear','phone','education','experience','about'];
  const profileComplete=profileFields.every(id=>document.getElementById(id).value.trim());
  const totalScore=score+(profileComplete?5:0);
  document.getElementById('finalScore').value=`${totalScore} из 100`;
